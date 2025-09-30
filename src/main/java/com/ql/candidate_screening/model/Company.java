@@ -1,12 +1,15 @@
 package com.ql.candidate_screening.model;
 
 import jakarta.persistence.*;
+import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
+@Data
 @Entity
 @Table(name = "companies")
 public class Company {
@@ -33,6 +36,6 @@ public class Company {
     private LocalDateTime updatedAt;
 
     @OneToMany(mappedBy = "company", fetch = FetchType.LAZY)
-    private List<Job> jobs;
+    private List<Job> jobs = new ArrayList<>();
 
 }
