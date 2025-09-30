@@ -1,12 +1,14 @@
 package com.ql.candidate_screening.model;
 
 import jakarta.persistence.*;
+import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
+@Data
 @Entity
 @Table(name = "jobs")
 public class Job {
@@ -15,7 +17,7 @@ public class Job {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, length = 255)
+    @Column(nullable = false)
     private String title;
 
     @Column(nullable = false, columnDefinition = "TEXT")
@@ -24,7 +26,7 @@ public class Job {
     @Column(name = "required_skills")
     private List<String> requiredSkills;
 
-    @Column(nullable = false, length = 255)
+    @Column(nullable = false)
     private String location;
 
     @CreationTimestamp
